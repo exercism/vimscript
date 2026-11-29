@@ -1,4 +1,3 @@
-
 Execute (Yacht):
   let g:category = "yacht"
   let g:dice = [5, 5, 5, 5, 5]
