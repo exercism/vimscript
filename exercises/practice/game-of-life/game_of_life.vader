@@ -1,8 +1,6 @@
 Execute (empty matrix):
-  let g:matrix = [
-  \ ]
-  let g:expected = [
-  \ ]
+  let g:matrix = []
+  let g:expected = []
   AssertEqual g:expected, Tick(g:matrix)
 
 Execute (live cells with zero live neighbors die):
