@@ -4,17 +4,31 @@ Execute (zero pieces):
   AssertEqual g:expected, Lines(g:strings)
 
 Execute (one piece):
-  let g:strings = ["nail"]
-  let g:expected = ["And all for the want of a nail."]
+  let g:strings = [
+  \ "nail"
+  \ ]
+  let g:expected = [
+  \ "And all for the want of a nail."
+  \ ]
   AssertEqual g:expected, Lines(g:strings)
 
 Execute (two pieces):
-  let g:strings = ["nail", "shoe"]
-  let g:expected = ["For want of a nail the shoe was lost.", "And all for the want of a nail."]
+  let g:strings = [
+  \ "nail",
+  \ "shoe"
+  \ ]
+  let g:expected = [
+  \ "For want of a nail the shoe was lost.",
+  \ "And all for the want of a nail."
+  \ ]
   AssertEqual g:expected, Lines(g:strings)
 
 Execute (three pieces):
-  let g:strings = ["nail", "shoe", "horse"]
+  let g:strings = [
+  \ "nail",
+  \ "shoe",
+  \ "horse"
+  \ ]
   let g:expected = [
   \ "For want of a nail the shoe was lost.",
   \ "For want of a shoe the horse was lost.",
@@ -23,7 +37,15 @@ Execute (three pieces):
   AssertEqual g:expected, Lines(g:strings)
 
 Execute (full proverb):
-  let g:strings = ["nail", "shoe", "horse", "rider", "message", "battle", "kingdom"]
+  let g:strings = [
+  \ "nail",
+  \ "shoe",
+  \ "horse",
+  \ "rider",
+  \ "message",
+  \ "battle",
+  \ "kingdom"
+  \ ]
   let g:expected = [
   \ "For want of a nail the shoe was lost.",
   \ "For want of a shoe the horse was lost.",
@@ -36,7 +58,12 @@ Execute (full proverb):
   AssertEqual g:expected, Lines(g:strings)
 
 Execute (four pieces modernized):
-  let g:strings = ["pin", "gun", "soldier", "battle"]
+  let g:strings = [
+  \ "pin",
+  \ "gun",
+  \ "soldier",
+  \ "battle"
+  \ ]
   let g:expected = [
   \ "For want of a pin the gun was lost.",
   \ "For want of a gun the soldier was lost.",
