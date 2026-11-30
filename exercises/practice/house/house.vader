@@ -1,19 +1,25 @@
 Execute (verse one - the house that jack built):
   let g:startVerse = 1
   let g:endVerse = 1
-  let g:expected = ["This is the house that Jack built."]
+  let g:expected = [
+  \ "This is the house that Jack built."
+  \ ]
   AssertEqual g:expected, ReciteVerses(g:startVerse, g:endVerse)
 
 Execute (verse two - the malt that lay):
   let g:startVerse = 2
   let g:endVerse = 2
-  let g:expected = ["This is the malt that lay in the house that Jack built."]
+  let g:expected = [
+  \ "This is the malt that lay in the house that Jack built."
+  \ ]
   AssertEqual g:expected, ReciteVerses(g:startVerse, g:endVerse)
 
 Execute (verse three - the rat that ate):
   let g:startVerse = 3
   let g:endVerse = 3
-  let g:expected = ["This is the rat that ate the malt that lay in the house that Jack built."]
+  let g:expected = [
+  \ "This is the rat that ate the malt that lay in the house that Jack built."
+  \ ]
   AssertEqual g:expected, ReciteVerses(g:startVerse, g:endVerse)
 
 Execute (verse four - the cat that killed):

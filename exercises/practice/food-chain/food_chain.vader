@@ -91,7 +91,10 @@ Execute (cow):
 Execute (horse):
   let g:endVerse = 8
   let g:startVerse = 8
-  let g:expected = ["I know an old lady who swallowed a horse.", "She's dead, of course!"]
+  let g:expected = [
+  \ "I know an old lady who swallowed a horse.",
+  \ "She's dead, of course!"
+  \ ]
   AssertEqual g:expected, Recite(g:endVerse, g:startVerse)
 
 Execute (multiple verses):

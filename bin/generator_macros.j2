@@ -39,3 +39,10 @@ Execute ({{ case.descriptions | join(": ") | replace(":: ", ": ") }}):
   AssertEqual g:expected, g:vader_exception
  {%- endif %}
 {%- endmacro -%}
+
+
+{%- macro test_suite(cases, function=None, params=None, multiline=True) -%}
+{% for case in cases %}
+{{ test_equal(case, function or case.property_function, params or case.input.keys(), multiline=multiline) }}
+{% endfor %}
+{%- endmacro -%}

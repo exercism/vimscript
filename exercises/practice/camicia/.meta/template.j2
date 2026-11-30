@@ -1,5 +1,2 @@
 {%- import "generator_macros.j2" as macros -%}
-
-{% for case in cases %}
-{{ macros.test_equal(case, case.property_function, case.input.keys()) }}
-{% endfor %}
+{{ macros.test_suite(cases, multiline=False) }}
