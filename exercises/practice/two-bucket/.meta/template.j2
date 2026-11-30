@@ -1,0 +1,15 @@
+{%- import "generator_macros.j2" as macros -%}
+
+{% for case in cases %}
+Execute ({{ case.descriptions | join(": ") | replace(":: ", ": ") }}):
+  {{ macros.render_var_assignment("input", case.input) }}
+ {%- if not case.expect_error %}
+  {{ macros.render_var_assignment("expected", case.expected) }}
+  let g:game = TwoBucket(g:input)
+  AssertEqual g:expected, g:game.{{ case.property_function }}()
+ {%- else %}
+  let g:expected = {{ case.expect_error_msg | quote }}
+  AssertThrows call TwoBucket(g:input)
+  AssertEqual g:expected, g:vader_exception
+ {%- endif %}
+{% endfor %}
