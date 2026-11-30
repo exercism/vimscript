@@ -5,12 +5,12 @@ Execute (count one word):
 
 Execute (count one of each word):
   let g:sentence = "one of each"
-  let g:expected = {'of': 1, 'one': 1, 'each': 1}
+  let g:expected = {'one': 1, 'of': 1, 'each': 1}
   AssertEqual g:expected, WordCount(g:sentence)
 
 Execute (multiple occurrences of a word):
   let g:sentence = "one fish two fish red fish blue fish"
-  let g:expected = {'one': 1, 'blue': 1, 'two': 1, 'fish': 4, 'red': 1}
+  let g:expected = {'one': 1, 'fish': 4, 'two': 1, 'red': 1, 'blue': 1}
   AssertEqual g:expected, WordCount(g:sentence)
 
 Execute (handles cramped lists):
@@ -30,7 +30,7 @@ Execute (ignore punctuation):
 
 Execute (include numbers):
   let g:sentence = "testing, 1, 2 testing"
-  let g:expected = {'1': 1, 'testing': 2, '2': 1}
+  let g:expected = {'testing': 2, '1': 1, '2': 1}
   AssertEqual g:expected, WordCount(g:sentence)
 
 Execute (normalize case):
@@ -40,22 +40,22 @@ Execute (normalize case):
 
 Execute (with apostrophes):
   let g:sentence = "'First: don't laugh. Then: don't cry. You're getting it.'"
-  let g:expected = {'first': 1, 'laugh': 1, 'then': 1, 'getting': 1, 'it': 1, "you're": 1, "don't": 2, 'cry': 1}
+  let g:expected = {'first': 1, "don't": 2, 'laugh': 1, 'then': 1, 'cry': 1, "you're": 1, 'getting': 1, 'it': 1}
   AssertEqual g:expected, WordCount(g:sentence)
 
 Execute (with quotations):
   let g:sentence = "Joe can't tell between 'large' and large."
-  let g:expected = {'large': 2, "can't": 1, 'and': 1, 'tell': 1, 'joe': 1, 'between': 1}
+  let g:expected = {'joe': 1, "can't": 1, 'tell': 1, 'between': 1, 'large': 2, 'and': 1}
   AssertEqual g:expected, WordCount(g:sentence)
 
 Execute (substrings from the beginning):
   let g:sentence = "Joe can't tell between app, apple and a."
-  let g:expected = {'a': 1, 'apple': 1, 'and': 1, "can't": 1, 'app': 1, 'tell': 1, 'joe': 1, 'between': 1}
+  let g:expected = {'joe': 1, "can't": 1, 'tell': 1, 'between': 1, 'app': 1, 'apple': 1, 'and': 1, 'a': 1}
   AssertEqual g:expected, WordCount(g:sentence)
 
 Execute (multiple spaces not detected as a word):
   let g:sentence = " multiple   whitespaces"
-  let g:expected = {'whitespaces': 1, 'multiple': 1}
+  let g:expected = {'multiple': 1, 'whitespaces': 1}
   AssertEqual g:expected, WordCount(g:sentence)
 
 Execute (alternating word separators not detected as a word):
@@ -65,5 +65,5 @@ Execute (alternating word separators not detected as a word):
 
 Execute (quotation for word with apostrophe):
   let g:sentence = "can, can't, 'can't'"
-  let g:expected = {"can't": 2, "can": 1}
+  let g:expected = {'can': 1, "can't": 2}
   AssertEqual g:expected, WordCount(g:sentence)
