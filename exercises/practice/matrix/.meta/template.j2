@@ -1,0 +1,11 @@
+{%- import "generator_macros.j2" as macros -%}
+
+{% for case in cases %}
+Execute ({{ case.descriptions | join(": ") | replace(":: ", ": ") }}):
+  let g:string = {{ case.input.string | quote }}
+  let g:index = {{ case.input.index }}
+  let g:expected = [{{ case.expected | map("string") | map("quote") | join(", ") }}]
+
+  let g:matrix = Matrix(g:string)
+  AssertEqual g:expected, g:matrix.{{ case.property_function }}(g:index)
+{% endfor %}
