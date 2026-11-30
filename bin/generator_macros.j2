@@ -15,8 +15,24 @@
   {%- endif -%}
 {%- endmacro -%}
 
+
+{%- macro render_multiline_map(map, multiline=False) -%}
+  {%- if map == {} -%}
+    {}
+  {%- else -%}
+{
+    {%- for key, val in map.items() %}
+\ {{ key | quote }}: {{ val | quote }}{% if not loop.last %},{% endif %}
+    {%- endfor %}
+\ }
+  {%- endif -%}
+{%- endmacro -%}
+
+
 {%- macro render_var_assignment(name, value, multiline=False) -%}
-  {%- if value is sequence and not (value is string or value is mapping) and (multiline or value | length > 15 or value | quote | length > 80)  -%}
+  {%- if value is mapping and (multiline or value | length > 5 or value | quote | length > 80)  -%}
+  let g:{{ name }} = {{ render_multiline_map(value) | indent(width=2, first=False) }}
+  {%- elif value is sequence and not (value is string or value is mapping) and (multiline or value | length > 15 or value | quote | length > 80)  -%}
   {%- if multiline or value and value[0] | quote | length > 10 %}{% set batch_size = 1 %}{% else %}{% set batch_size = 15 %}{% endif -%}
   let g:{{ name }} = {{ render_multiline_list(value, multiline) | indent(width=2, first=False) }}
   {%- else -%}

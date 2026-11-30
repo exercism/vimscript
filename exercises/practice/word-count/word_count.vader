@@ -40,17 +40,42 @@ Execute (normalize case):
 
 Execute (with apostrophes):
   let g:sentence = "'First: don't laugh. Then: don't cry. You're getting it.'"
-  let g:expected = {'first': 1, "don't": 2, 'laugh': 1, 'then': 1, 'cry': 1, "you're": 1, 'getting': 1, 'it': 1}
+  let g:expected = {
+  \ "first": 1,
+  \ "don't": 2,
+  \ "laugh": 1,
+  \ "then": 1,
+  \ "cry": 1,
+  \ "you're": 1,
+  \ "getting": 1,
+  \ "it": 1
+  \ }
   AssertEqual g:expected, WordCount(g:sentence)
 
 Execute (with quotations):
   let g:sentence = "Joe can't tell between 'large' and large."
-  let g:expected = {'joe': 1, "can't": 1, 'tell': 1, 'between': 1, 'large': 2, 'and': 1}
+  let g:expected = {
+  \ "joe": 1,
+  \ "can't": 1,
+  \ "tell": 1,
+  \ "between": 1,
+  \ "large": 2,
+  \ "and": 1
+  \ }
   AssertEqual g:expected, WordCount(g:sentence)
 
 Execute (substrings from the beginning):
   let g:sentence = "Joe can't tell between app, apple and a."
-  let g:expected = {'joe': 1, "can't": 1, 'tell': 1, 'between': 1, 'app': 1, 'apple': 1, 'and': 1, 'a': 1}
+  let g:expected = {
+  \ "joe": 1,
+  \ "can't": 1,
+  \ "tell": 1,
+  \ "between": 1,
+  \ "app": 1,
+  \ "apple": 1,
+  \ "and": 1,
+  \ "a": 1
+  \ }
   AssertEqual g:expected, WordCount(g:sentence)
 
 Execute (multiple spaces not detected as a word):
