@@ -1,6 +1,5 @@
-
 Execute (no name given):
-  let g:name = ''
+  let g:name = ""
   let g:expected = "One for you, one for me."
   AssertEqual g:expected, TwoFer(g:name)
 

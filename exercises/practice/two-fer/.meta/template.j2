@@ -1,0 +1,8 @@
+{%- import "generator_macros.j2" as macros -%}
+
+{% for case in cases %}
+Execute ({{ case.descriptions | join(": ") | replace(":: ", ": ") }}):
+  {{ macros.render_var_assignment("name", case.given or "") }}
+  {{ macros.render_var_assignment("expected", case.expected) }}
+  AssertEqual g:expected, TwoFer(g:name)
+{% endfor %}
