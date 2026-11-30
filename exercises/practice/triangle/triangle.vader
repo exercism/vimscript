@@ -1,111 +1,104 @@
-" Equilateral test cases
-
-Execute (equilateral - all sides are equal):
-  let g:input = [2, 2, 2]
+Execute (equilateral triangle: all sides are equal):
+  let g:sides = [2, 2, 2]
   let g:expected = 1
-  AssertEqual g:expected, Equilateral(g:input)
+  AssertEqual g:expected, Equilateral(g:sides)
 
-Execute (equilateral - any side is unequal):
-  let g:input = [2, 3, 2]
+Execute (equilateral triangle: any side is unequal):
+  let g:sides = [2, 3, 2]
   let g:expected = 0
-  AssertEqual g:expected, Equilateral(g:input)
+  AssertEqual g:expected, Equilateral(g:sides)
 
-Execute (equilateral - no sides are equal):
-  let g:input = [5, 4, 6]
+Execute (equilateral triangle: no sides are equal):
+  let g:sides = [5, 4, 6]
   let g:expected = 0
-  AssertEqual g:expected, Equilateral(g:input)
+  AssertEqual g:expected, Equilateral(g:sides)
 
-Execute (equilateral - all zero sides is not a triangle):
-  let g:input = [0, 0, 0]
+Execute (equilateral triangle: all zero sides is not a triangle):
+  let g:sides = [0, 0, 0]
   let g:expected = 0
-  AssertEqual g:expected, Equilateral(g:input)
+  AssertEqual g:expected, Equilateral(g:sides)
 
-Execute (equilateral - sides may be floats):
-  let g:input = [0.5, 0.5, 0.5]
+Execute (equilateral triangle: sides may be floats):
+  let g:sides = [0.5, 0.5, 0.5]
   let g:expected = 1
-  AssertEqual g:expected, Equilateral(g:input)
+  AssertEqual g:expected, Equilateral(g:sides)
 
-" Isosceles test cases
-
-Execute (isosceles - last two sides are equal):
-  let g:input = [3, 4, 4]
+Execute (isosceles triangle: last two sides are equal):
+  let g:sides = [3, 4, 4]
   let g:expected = 1
-  AssertEqual g:expected, Isosceles(g:input)
+  AssertEqual g:expected, Isosceles(g:sides)
 
-Execute (isosceles - first two sides are equal):
-  let g:input = [4, 4, 3]
+Execute (isosceles triangle: first two sides are equal):
+  let g:sides = [4, 4, 3]
   let g:expected = 1
-  AssertEqual g:expected, Isosceles(g:input)
+  AssertEqual g:expected, Isosceles(g:sides)
 
-Execute (isosceles - first and last sides are equal):
-  let g:input = [4, 3, 4]
+Execute (isosceles triangle: first and last sides are equal):
+  let g:sides = [4, 3, 4]
   let g:expected = 1
-  AssertEqual g:expected, Isosceles(g:input)
+  AssertEqual g:expected, Isosceles(g:sides)
 
-Execute (isosceles - equilateral triangles are also isosceles):
-  let g:input = [4, 4, 4]
+Execute (isosceles triangle: equilateral triangles are also isosceles):
+  let g:sides = [4, 4, 4]
   let g:expected = 1
-  AssertEqual g:expected, Isosceles(g:input)
+  AssertEqual g:expected, Isosceles(g:sides)
 
-Execute (isosceles - no sides are equal):
-  let g:input = [2, 3, 4]
+Execute (isosceles triangle: no sides are equal):
+  let g:sides = [2, 3, 4]
   let g:expected = 0
-  AssertEqual g:expected, Isosceles(g:input)
+  AssertEqual g:expected, Isosceles(g:sides)
 
-Execute (isosceles - first triangle inequality violation):
-  let g:input = [1, 1, 3]
+Execute (isosceles triangle: first triangle inequality violation):
+  let g:sides = [1, 1, 3]
   let g:expected = 0
-  AssertEqual g:expected, Isosceles(g:input)
+  AssertEqual g:expected, Isosceles(g:sides)
 
-Execute (isosceles - second triangle inequality violation):
-  let g:input = [1, 3, 1]
+Execute (isosceles triangle: second triangle inequality violation):
+  let g:sides = [1, 3, 1]
   let g:expected = 0
-  AssertEqual g:expected, Isosceles(g:input)
+  AssertEqual g:expected, Isosceles(g:sides)
 
-Execute (isosceles - third triangle inequality violation):
-  let g:input = [3, 1, 1]
+Execute (isosceles triangle: third triangle inequality violation):
+  let g:sides = [3, 1, 1]
   let g:expected = 0
-  AssertEqual g:expected, Isosceles(g:input)
+  AssertEqual g:expected, Isosceles(g:sides)
 
-Execute (isosceles - sides may be floats):
-  let g:input = [0.5, 0.4, 0.5]
+Execute (isosceles triangle: sides may be floats):
+  let g:sides = [0.5, 0.4, 0.5]
   let g:expected = 1
-  AssertEqual g:expected, Isosceles(g:input)
+  AssertEqual g:expected, Isosceles(g:sides)
 
-" Scalene test cases
-
-Execute (scalene - no sides are equal):
-  let g:input = [5, 4, 6]
+Execute (scalene triangle: no sides are equal):
+  let g:sides = [5, 4, 6]
   let g:expected = 1
-  AssertEqual g:expected, Scalene(g:input)
+  AssertEqual g:expected, Scalene(g:sides)
 
-Execute (scalene - all sides are equal):
-  let g:input = [4, 4, 4]
+Execute (scalene triangle: all sides are equal):
+  let g:sides = [4, 4, 4]
   let g:expected = 0
-  AssertEqual g:expected, Scalene(g:input)
+  AssertEqual g:expected, Scalene(g:sides)
 
-Execute (scalene - first and second sides are equal):
-  let g:input = [4, 4, 3]
+Execute (scalene triangle: first and second sides are equal):
+  let g:sides = [4, 4, 3]
   let g:expected = 0
-  AssertEqual g:expected, Scalene(g:input)
+  AssertEqual g:expected, Scalene(g:sides)
 
-Execute (scalene - first and third sides are equal):
-  let g:input = [3, 4, 3]
+Execute (scalene triangle: first and third sides are equal):
+  let g:sides = [3, 4, 3]
   let g:expected = 0
-  AssertEqual g:expected, Scalene(g:input)
+  AssertEqual g:expected, Scalene(g:sides)
 
-Execute (scalene - second and third sides are equal):
-  let g:input = [4, 3, 3]
+Execute (scalene triangle: second and third sides are equal):
+  let g:sides = [4, 3, 3]
   let g:expected = 0
-  AssertEqual g:expected, Scalene(g:input)
+  AssertEqual g:expected, Scalene(g:sides)
 
-Execute (scalene - may not violate triangle inequality):
-  let g:input = [7, 3, 2]
+Execute (scalene triangle: may not violate triangle inequality):
+  let g:sides = [7, 3, 2]
   let g:expected = 0
-  AssertEqual g:expected, Scalene(g:input)
+  AssertEqual g:expected, Scalene(g:sides)
 
-Execute (scalene - sides may be floats):
-  let g:input = [0.5, 0.4, 0.6]
+Execute (scalene triangle: sides may be floats):
+  let g:sides = [0.5, 0.4, 0.6]
   let g:expected = 1
-  AssertEqual g:expected, Scalene(g:input)
-
+  AssertEqual g:expected, Scalene(g:sides)
