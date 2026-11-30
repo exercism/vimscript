@@ -1,0 +1,8 @@
+{%- import "generator_macros.j2" as macros -%}
+
+{% for case in cases %}
+Execute ({{ case.descriptions | join(": ") | replace(":: ", ": ") }}):
+  let g:expected = join({{ macros.render_multiline_list(case.expected, True) | indent(width = 2) }}, '\n')
+
+  AssertEqual g:expected, {{ case.property_function }}({{ case.input.startVerse }}, {{ case.input.endVerse }})
+{% endfor %}
