@@ -1,0 +1,29 @@
+{%- import "generator_macros.j2" as macros -%}
+
+{%- macro render_op(data) -%}
+  {%- if data.operation == "write" and data.should_succeed -%}
+  call g:buffer.Write({{ data.item }})
+  {%- elif data.operation == "write" -%}
+  AssertThrows call g:buffer.Write({{ data.item }})
+  AssertEqual "Full buffer", g:vader_exception
+  {%- elif data.operation == "read" and data.should_succeed -%}
+  AssertEqual g:buffer.Read(), {{ data.expected }}
+  {%- elif data.operation == "read" -%}
+  AssertThrows call g:buffer.Read()
+  AssertEqual "Empty buffer", g:vader_exception
+  {%- elif data.operation == "overwrite" -%}
+  call g:buffer.Overwrite({{ data.item }})
+  {%- elif data.operation == "clear" -%}
+  call g:buffer.Clear()
+  {%- else -%}
+  TODO {{ data }}
+  {%- endif -%}
+{%- endmacro -%}
+
+{% for case in cases %}
+Execute ({{ case.descriptions | join(": ") | replace(":: ", ": ") }}):
+  let g:buffer = CircularBuffer({{ case.input.capacity }})
+  {%- for data in case.input.operations %}
+  {{ render_op(data) }}
+  {%- endfor %}
+{% endfor %}

@@ -1,4 +1,3 @@
-
 Execute (reading empty buffer should fail):
   let g:buffer = CircularBuffer(1)
   AssertThrows call g:buffer.Read()
