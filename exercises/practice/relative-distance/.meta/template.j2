@@ -1,0 +1,6 @@
+{%- import "generator_macros.j2" as macros -%}
+
+{% for case in cases %}
+{%- if case.expected is none %}{%- set _ = case.update({"expected": -1}) %}{% endif %}
+{{ macros.test_equal(case, case.property_function, case.input.keys(), multiline=True) }}
+{% endfor %}
