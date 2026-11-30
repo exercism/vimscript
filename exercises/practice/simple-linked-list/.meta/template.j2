@@ -1,0 +1,21 @@
+{%- import "generator_macros.j2" as macros -%}
+
+{%- set methods = {"count": "Length", "pop": "Pop", "peek": "Head().Value", "toList": "AsList"} -%}
+
+{% for case in cases %}
+Execute ({{ case.descriptions | join(": ") | replace(":: ", ": ") }}):
+  {{ macros.render_var_assignment("values", case.input.initialValues) }}
+  let g:list = SimpleLinkedList(g:values)
+  {%- for data in case.input.operations %}
+  {%- if data.operation == "push" %}
+  call g:list.Push({{ data.value | quote }})
+  {%- elif data.operation == "reverse" %}
+  let g:list = g:list.Reversed()
+  {%- elif data.expected is mapping and "error" in data.expected %}
+  AssertThrows call g:list.{{ methods[data.operation] }}()
+  AssertEqual "The list is empty", g:vader_exception
+  {%- else %}
+  AssertEqual {{ data.expected | quote }}, g:list.{{ methods[data.operation] }}()
+  {%- endif %}
+  {%- endfor %}
+{% endfor %}
