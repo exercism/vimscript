@@ -1,0 +1,25 @@
+{%- import "generator_macros.j2" as macros -%}
+
+{%- macro render_clock(suffix, data) -%}
+  let g:clock{{ suffix }} = Clock({{ data.hour }}, {{ data.minute }})
+{%- endmacro -%}
+
+{% for case in cases %}
+Execute ({{ case.descriptions | join(": ") | replace(":: ", ": ") }}):
+  {%- if case.property == "equal" %}
+  {{ render_clock("1", case.input.clock1) }}
+  {{ render_clock("2", case.input.clock2) }}
+  {%- if case.expected %}
+  AssertEqual g:clock1.ToString(), g:clock2.ToString()
+  {%- else %}
+  AssertNotEqual g:clock1.ToString(), g:clock2.ToString()
+  {%- endif %}
+  {%- else %}
+  {{ render_clock("", case.input) }}
+  {%- if case.property in ["add", "subtract"] %}
+  call g:clock.{{ case.property_function }}({{ case.input.value }})
+  {%- endif %}
+  {{ macros.render_var_assignment("expected", case.expected) }}
+  AssertEqual g:expected, g:clock.ToString()
+  {%- endif %}
+{% endfor %}
