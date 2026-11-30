@@ -1,0 +1,9 @@
+{%- import "generator_macros.j2" as macros -%}
+
+{% for case in cases %}
+Execute ({{ case.descriptions | join(": ") | replace(":: ", ": ") }}):
+  let g:lines = join({{ macros.render_multiline_list(case.given, True) | indent(width=2) }}, "\n")
+  let g:expected = join({{ macros.render_multiline_list(case.expected, True) | indent(width=2) }}, "\n")
+
+  AssertEqual g:expected, Transpose(g:lines)
+{% endfor %}
