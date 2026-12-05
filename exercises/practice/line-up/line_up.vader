@@ -82,10 +82,40 @@ Execute (format exceptional ordinal numeral 21):
   let g:expected = "Washi, you are the 21st customer we serve today. Thank you!"
   AssertEqual g:expected, Format(g:name, g:number)
 
+Execute (format exceptional ordinal numeral 22 ending in nd even though it is a multiple of 11):
+  let g:name = "Ingrid"
+  let g:number = 22
+  let g:expected = "Ingrid, you are the 22nd customer we serve today. Thank you!"
+  AssertEqual g:expected, Format(g:name, g:number)
+
+Execute (format exceptional ordinal numeral 33 ending in rd even though it is a multiple of 11):
+  let g:name = "Mario"
+  let g:number = 33
+  let g:expected = "Mario, you are the 33rd customer we serve today. Thank you!"
+  AssertEqual g:expected, Format(g:name, g:number)
+
+Execute (format exceptional ordinal numeral 52 ending in nd even though it is a multiple of 13):
+  let g:name = "Quentin"
+  let g:number = 52
+  let g:expected = "Quentin, you are the 52nd customer we serve today. Thank you!"
+  AssertEqual g:expected, Format(g:name, g:number)
+
 Execute (format exceptional ordinal numeral 62):
   let g:name = "Nayra"
   let g:number = 62
   let g:expected = "Nayra, you are the 62nd customer we serve today. Thank you!"
+  AssertEqual g:expected, Format(g:name, g:number)
+
+Execute (format exceptional ordinal numeral 72 ending in nd even though it is a multiple of 12):
+  let g:name = "Ugo"
+  let g:number = 72
+  let g:expected = "Ugo, you are the 72nd customer we serve today. Thank you!"
+  AssertEqual g:expected, Format(g:name, g:number)
+
+Execute (format exceptional ordinal numeral 91 ending in st even though it is a multiple of 13):
+  let g:name = "Boris"
+  let g:number = 91
+  let g:expected = "Boris, you are the 91st customer we serve today. Thank you!"
   AssertEqual g:expected, Format(g:name, g:number)
 
 Execute (format non-exceptional ordinal numeral 100):
@@ -110,4 +140,10 @@ Execute (format exceptional ordinal numeral 123):
   let g:name = "Yma"
   let g:number = 123
   let g:expected = "Yma, you are the 123rd customer we serve today. Thank you!"
+  AssertEqual g:expected, Format(g:name, g:number)
+
+Execute (format large number 972 ending in nd even though it is a multiple of 12):
+  let g:name = "Elias"
+  let g:number = 972
+  let g:expected = "Elias, you are the 972nd customer we serve today. Thank you!"
   AssertEqual g:expected, Format(g:name, g:number)

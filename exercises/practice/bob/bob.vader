@@ -63,6 +63,11 @@ Execute (shouting gibberish):
   let g:expected = "Whoa, chill out!"
   AssertEqual g:expected, Response(g:heyBob)
 
+Execute (shouting a statement containing a question mark):
+  let g:heyBob = "DO LIONS EAT PEOPLE? AHHHHH."
+  let g:expected = "Whoa, chill out!"
+  AssertEqual g:expected, Response(g:heyBob)
+
 Execute (shouting numbers):
   let g:heyBob = "1, 2, 3 GO!"
   let g:expected = "Whoa, chill out!"
