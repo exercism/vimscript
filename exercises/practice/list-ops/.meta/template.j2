@@ -1,0 +1,24 @@
+{%- import "generator_macros.j2" as macros -%}
+
+{%- set functions = {
+  "(x) -> x modulo 2 == 1": "{x -> x % 2 == 1}",
+  "(x) -> x + 1": "{x -> x + 1}",
+  "(acc, el) -> el * acc": "{x, y -> x * y}",
+  "(acc, el) -> el + acc": "{x, y -> x + y}",
+  "(x, y) -> x / y": "{x, y -> x / y}"
+} -%}
+
+{% for case in cases %}
+{%- if "function" in case.input %}
+Execute ({{ case.descriptions | join(": ") | replace(":: ", ": ") }}):
+  let g:Function = {{ functions[case.input.function] }}
+  {{ macros.render_var_assignment("list", case.input.list) }}
+  {%- if "initial" in case.input %}
+  {{ macros.render_var_assignment("initial", case.input.initial) }}
+  {%- endif %}
+  {{ macros.render_var_assignment("expected", case.expected) }}
+  AssertEqual g:expected, {{ case.property_function }}(g:list, g:Function{% if "initial" in case.input %}, g:initial{% endif %})
+{%- else %}
+{{ macros.test_equal(case, "ReversalOf" if case.property == "reverse" else case.property_function, case.input.keys()) }}
+{%- endif %}
+{% endfor %}
