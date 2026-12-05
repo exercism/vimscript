@@ -1,147 +1,156 @@
-
-Execute (Empty list has length of zero):
+Execute (count: Empty list has length of zero):
   let g:values = []
   let g:list = SimpleLinkedList(g:values)
-  let g:expected = 0
-  AssertEqual g:expected, g:list.Length()
+  AssertEqual 0, g:list.Length()
 
-Execute (Singleton list has length of one):
+Execute (count: Singleton list has length of one):
   let g:values = [1]
   let g:list = SimpleLinkedList(g:values)
-  let g:expected = 1
-  AssertEqual g:expected, g:list.Length()
+  AssertEqual 1, g:list.Length()
 
-Execute (Non-empty list has correct length):
+Execute (count: Non-empty list has correct length):
   let g:values = [1, 2, 3]
   let g:list = SimpleLinkedList(g:values)
-  let g:expected = 3
-  AssertEqual g:expected, g:list.Length()
+  AssertEqual 3, g:list.Length()
 
-Execute (Test error on empty list head):
+Execute (pop: Pop from empty list is an error):
   let g:values = []
   let g:list = SimpleLinkedList(g:values)
-  let g:expected = "The list is empty"
-  AssertThrows call g:list.Head()
-  AssertEqual g:expected, g:vader_exception
+  AssertThrows call g:list.Pop()
+  AssertEqual "The list is empty", g:vader_exception
 
-Execute (Singleton list has head):
+Execute (pop: Can pop from singleton list):
   let g:values = [1]
   let g:list = SimpleLinkedList(g:values)
-  let g:expected = 1
-  AssertEqual g:expected, g:list.Head().Value()
+  AssertEqual 1, g:list.Pop()
 
-Execute (Non-empty list has correct head):
+Execute (pop: Can pop from non-empty list):
   let g:values = [1, 2]
   let g:list = SimpleLinkedList(g:values)
-  let g:expected = 2
-  AssertEqual g:expected, g:list.Head().Value()
+  AssertEqual 2, g:list.Pop()
 
-Execute (Can push to non-empty list):
-  let g:values = [1, 2, 3]
+Execute (pop: Can pop multiple items):
+  let g:values = [1, 2]
   let g:list = SimpleLinkedList(g:values)
-  call g:list.Push(4)
-  let g:expected = 4
-  AssertEqual g:expected, g:list.Length()
-
-Execute (Pushing to empty list changes head):
-  let g:values = []
-  let g:list = SimpleLinkedList(g:values)
-  call g:list.Push(5)
-  AssertEqual 1, g:list.Length()
-  AssertEqual 5, g:list.Head().Value()
-
-Execute (Can pop from non-empty list):
-  let g:values = [3, 4, 5]
-  let g:list = SimpleLinkedList(g:values)
-  AssertEqual 5, g:list.Pop()
-  AssertEqual 2, g:list.Length()
-  AssertEqual 4, g:list.Head().Value()
-
-Execute (Pop from singleton list removes head):
-  let g:values = [1]
-  let g:list = SimpleLinkedList(g:values)
-  let g:expected = "The list is empty"
+  AssertEqual 2, g:list.Pop()
   AssertEqual 1, g:list.Pop()
-  AssertThrows call g:list.Head()
-  AssertEqual g:expected, g:vader_exception
 
-Execute (Error on empty list pop):
+Execute (pop: Pop updates the count):
+  let g:values = [1, 2]
+  let g:list = SimpleLinkedList(g:values)
+  AssertEqual 2, g:list.Length()
+  AssertEqual 2, g:list.Pop()
+  AssertEqual 1, g:list.Length()
+  AssertEqual 1, g:list.Pop()
+  AssertEqual 0, g:list.Length()
+
+Execute (push: Can push to an empty list):
   let g:values = []
   let g:list = SimpleLinkedList(g:values)
-  let g:expected = "The list is empty"
-  AssertThrows call g:list.Pop()
-  AssertEqual g:expected, g:vader_exception
+  call g:list.Push(1)
 
-Execute (Error on empty list pop):
-  let g:values = []
+Execute (push: Can push to a non-empty list):
+  let g:values = [1, 2]
   let g:list = SimpleLinkedList(g:values)
-  let g:expected = "The list is empty"
-  AssertThrows call g:list.Pop()
-  AssertEqual g:expected, g:vader_exception
+  call g:list.Push(3)
 
-Execute (Push and pop):
+Execute (push: Push updates count):
   let g:values = [1, 2]
   let g:list = SimpleLinkedList(g:values)
   call g:list.Push(3)
   AssertEqual 3, g:list.Length()
-  
-  for n in [3, 2, 1]
-    AssertEqual n, g:list.Pop()
-  endfor
 
+Execute (push: Push and pop):
+  let g:values = []
+  let g:list = SimpleLinkedList(g:values)
+  call g:list.Push(1)
+  call g:list.Push(2)
+  AssertEqual 2, g:list.Pop()
+  call g:list.Push(3)
+  AssertEqual 2, g:list.Length()
+  AssertEqual 3, g:list.Pop()
+  AssertEqual 1, g:list.Pop()
   AssertEqual 0, g:list.Length()
+
+Execute (peek: Peek on empty list is an error):
+  let g:values = []
+  let g:list = SimpleLinkedList(g:values)
+  AssertThrows call g:list.Head().Value()
+  AssertEqual "The list is empty", g:vader_exception
+
+Execute (peek: Can peek on singleton list):
+  let g:values = [1]
+  let g:list = SimpleLinkedList(g:values)
+  AssertEqual 1, g:list.Head().Value()
+
+Execute (peek: Can peek on non-empty list):
+  let g:values = [1, 2]
+  let g:list = SimpleLinkedList(g:values)
+  AssertEqual 2, g:list.Head().Value()
+
+Execute (peek: Peek does not change the count):
+  let g:values = [1, 2]
+  let g:list = SimpleLinkedList(g:values)
+  AssertEqual 2, g:list.Head().Value()
+  AssertEqual 2, g:list.Length()
+
+Execute (peek: Can peek after a pop and push):
+  let g:values = []
+  let g:list = SimpleLinkedList(g:values)
+  call g:list.Push(1)
+  call g:list.Push(2)
+  AssertEqual 2, g:list.Head().Value()
+  AssertEqual 2, g:list.Pop()
+  AssertEqual 1, g:list.Head().Value()
+  call g:list.Push(3)
+  AssertEqual 3, g:list.Head().Value()
+
+Execute (toList LIFO: Empty linked list to list is empty):
+  let g:values = []
+  let g:list = SimpleLinkedList(g:values)
+  AssertEqual [], g:list.AsList()
+
+Execute (toList LIFO: To list with multiple values):
+  let g:values = [1, 2, 3]
+  let g:list = SimpleLinkedList(g:values)
+  AssertEqual [3, 2, 1], g:list.AsList()
+
+Execute (toList LIFO: To list after a pop):
+  let g:values = []
+  let g:list = SimpleLinkedList(g:values)
+  call g:list.Push(1)
+  call g:list.Push(2)
+  call g:list.Push(3)
+  AssertEqual 3, g:list.Pop()
   call g:list.Push(4)
-  AssertEqual 1, g:list.Length()
-  AssertEqual 4, g:list.Head().Value()
+  AssertEqual [4, 2, 1], g:list.AsList()
 
-Execute (Singleton list head has no next):
-  let g:values = [1]
-  let g:list = SimpleLinkedList(g:values)
-  AssertEqual v:null, g:list.Head().Next()
-
-Execute (Non-empty list traverse):
-  let g:values = range(10)
-  let g:list = SimpleLinkedList(g:values)
-  let g:current = g:list.Head()
-  for n in range(10)
-    AssertEqual current.Value(), 9 - n
-    let g:current = g:current.Next()
-  endfor
-  AssertEqual v:null, g:current
-
-Execute (Empty linked list to list is empty):
+Execute (reverse: Reversed empty list has same values):
   let g:values = []
   let g:list = SimpleLinkedList(g:values)
-  let g:expected = []
-  AssertEqual g:expected, g:list.AsList()
+  let g:list = g:list.Reversed()
+  AssertEqual [], g:list.AsList()
 
-Execute (Singleton linked list to list is list with one element):
+Execute (reverse: Reversed singleton list is same list):
   let g:values = [1]
   let g:list = SimpleLinkedList(g:values)
-  let g:expected = [1]
+  let g:list = g:list.Reversed()
+  AssertEqual [1], g:list.AsList()
 
-  AssertEqual g:expected, g:list.AsList()
-
-Execute (Non-empty linked list to list is list with all elements):
+Execute (reverse: Reversed non-empty list is reversed):
   let g:values = [1, 2, 3]
   let g:list = SimpleLinkedList(g:values)
-  let g:expected = [3, 2, 1]
-  AssertEqual g:expected, g:list.AsList()
+  let g:list = g:list.Reversed()
+  AssertEqual 3, g:list.Length()
+  AssertEqual 1, g:list.Pop()
+  AssertEqual 2, g:list.Pop()
+  AssertEqual 3, g:list.Pop()
 
-Execute (Reversed empty list is same list):
-  let g:values = []
-  let g:list = SimpleLinkedList(g:values)
-  let g:expected = []
-  AssertEqual g:expected, g:list.Reversed().AsList()
-
-Execute (Reversed singleton list is same list):
-  let g:values = [1]
-  let g:list = SimpleLinkedList(g:values)
-  let g:expected = [1]
-  AssertEqual g:expected, g:list.Reversed().AsList()
-
-Execute (Reversed non-empty list is reversed):
+Execute (reverse: Double reverse):
   let g:values = [1, 2, 3]
   let g:list = SimpleLinkedList(g:values)
-  let g:expected = [1, 2, 3]
-  AssertEqual g:expected, g:list.Reversed().AsList()
+  let g:list = g:list.Reversed()
+  let g:list = g:list.Reversed()
+  AssertEqual 3, g:list.Pop()
+  AssertEqual 2, g:list.Pop()
+  AssertEqual 1, g:list.Pop()
