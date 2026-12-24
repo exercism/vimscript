@@ -1,7 +1,7 @@
 Before (helper to compare robot simulators):
   function! PositionAndDirectionSame(a, b) abort
     return a:a.x ==# a:b.x &&
-    \      a:a.y ==# a:a.y &&
+    \      a:a.y ==# a:b.y &&
     \      a:a.direction ==# a:b.direction
   endfunction
 
