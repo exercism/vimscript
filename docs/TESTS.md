@@ -54,6 +54,11 @@ autocmd BufRead *.{vader,vim}
 
 Afterwards open any `.vim` or `.vader` file from an exercise directory and run the `:Test` command.
 
+## Capturing output in the online editor
+
+To help you debug failing code, the online editor captures output from the `:echo`, `:echomsg`, and `:echon` commands on a test-by-test basis.
+Output outside called code, like output from an `:echo` outside a function, will not be captured.
+
 ## Linting Vim files
 
 1. Install [vint](https://github.com/Kuniwak/vint#quick-start).
