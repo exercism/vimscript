@@ -52,8 +52,7 @@ autocmd BufRead *.{vader,vim}
       \ command! -buffer Test call s:exercism_tests()
 ```
 
-Afterwards open any `.vim` or `.vader` file from an exercise directory and run
-the `:Test` command.
+Afterwards open any `.vim` or `.vader` file from an exercise directory and run the `:Test` command.
 
 ## Linting Vim files
 
@@ -63,5 +62,4 @@ the `:Test` command.
     $ vint .
     ```
 
-For more detailed information about the Vim script track, please see the
-[help page](https://exercism.org/languages/vimscript).
+For more detailed information about the Vim script track, please see the [help page](https://exercism.org/languages/vimscript).
