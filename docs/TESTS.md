@@ -56,7 +56,7 @@ Afterwards open any `.vim` or `.vader` file from an exercise directory and run t
 
 ## Capturing output in the online editor
 
-To help you debug failing code, the online editor captures output from the `:echo`, `:echomsg`, and `:echon` commands on a test-by-test basis.
+To help you debug failing code, the online editor captures output from the `:echo`, `:echomsg`, and `:echon` commands in your solution on a test-by-test basis.
 Output outside called code, like output from an `:echo` outside a function, will not be captured.
 
 ## Linting Vim files
